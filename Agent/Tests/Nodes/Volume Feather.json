@@ -1,0 +1,10 @@
+{
+  "name": "Volume Feather",
+  "category": "Volume",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeVolumeFeather.h",
+  "profile": "volume"
+}

@@ -1,0 +1,372 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VexKit MCP Tools Schema",
+  "description": "所有 VexKit MCP 工具的参数和响应定义",
+  "version": "1.0.0",
+  
+  "tools": {
+    "vexkit_list_nodes": {
+      "description": "列出所有可用的 VexKit 节点类型",
+      "params": {
+        "category": { "type": "string", "required": false, "description": "按分类过滤" }
+      },
+      "response": {
+        "nodes": [{ "name": "string", "category": "string", "class": "string" }],
+        "count": "number",
+        "categories": [{ "name": "string", "nodeCount": "number" }]
+      },
+      "example": {
+        "params": {},
+        "response": { "nodes": [{"name": "Circle", "category": "Primitive", "class": "UVexKitNodeCircle"}], "count": 1 }
+      }
+    },
+    
+    "vexkit_create_node": {
+      "description": "在图中创建新节点",
+      "params": {
+        "nodeType": { "type": "string", "required": true, "description": "节点类型名称" },
+        "graphPath": { "type": "string", "required": true, "description": "目标图资产路径，如 /Game/MyGraph" },
+        "position": { "type": "object", "required": false, "description": "节点位置 {x, y}" }
+      },
+      "response": {
+        "nodeId": "string (GUID)",
+        "nodeType": "string",
+        "status": "created | error"
+      },
+      "example": {
+        "params": { "nodeType": "Circle", "graphPath": "/Game/Tests/TestGraph", "position": {"x": 100, "y": 200} },
+        "response": { "nodeId": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890", "nodeType": "Circle", "status": "created" }
+      }
+    },
+    
+    "vexkit_connect": {
+      "description": "连接两个节点",
+      "params": {
+        "graphPath": { "type": "string", "required": true, "description": "图资产路径" },
+        "fromNode": { "type": "string", "required": true, "description": "源节点 ID (GUID)" },
+        "toNode": { "type": "string", "required": true, "description": "目标节点 ID (GUID)" },
+        "fromPin": { "type": "integer", "required": false, "default": 0, "description": "源输出引脚索引" },
+        "toPin": { "type": "integer", "required": false, "default": 0, "description": "目标输入引脚索引" }
+      },
+      "response": {
+        "status": "connected | already_connected | error",
+        "fromNode": "string",
+        "toNode": "string",
+        "fromPin": "number",
+        "toPin": "number"
+      },
+      "example": {
+        "params": { "graphPath": "/Game/Tests/TestGraph", "fromNode": "GUID1", "toNode": "GUID2" },
+        "response": { "status": "connected", "fromNode": "GUID1", "toNode": "GUID2", "fromPin": 0, "toPin": 0 }
+      }
+    },
+    
+    "vexkit_get_graph": {
+      "description": "获取图结构（节点和连接）",
+      "params": {
+        "graphPath": { "type": "string", "required": true, "description": "图资产路径" }
+      },
+      "response": {
+        "nodes": [{ "id": "string", "type": "string", "category": "string", "isDisplay": "boolean", "position": {"x": "number", "y": "number"} }],
+        "connections": [{ "fromNode": "string", "fromPin": "number", "toNode": "string", "toPin": "number" }],
+        "nodeCount": "number",
+        "connectionCount": "number"
+      },
+      "example": {
+        "params": { "graphPath": "/Game/Tests/TestGraph" }
+      }
+    },
+    
+    "vexkit_set_param": {
+      "description": "设置节点参数值",
+      "params": {
+        "graphPath": { "type": "string", "required": true, "description": "图资产路径" },
+        "nodeId": { "type": "string", "required": true, "description": "节点 ID (GUID)" },
+        "paramName": { "type": "string", "required": true, "description": "参数属性名" },
+        "value": { "type": "string", "required": true, "description": "新值（复杂类型用 JSON 字符串）" }
+      },
+      "response": {
+        "status": "success | error",
+        "paramName": "string",
+        "value": "string"
+      },
+      "example": {
+        "params": { "graphPath": "/Game/Tests/TestGraph", "nodeId": "GUID", "paramName": "Radius", "value": "100.0" }
+      }
+    },
+    
+    "vexkit_cook": {
+      "description": "执行节点计算",
+      "params": {
+        "graphPath": { "type": "string", "required": true, "description": "图资产路径" },
+        "nodeId": { "type": "string", "required": false, "description": "节点 ID，不指定则 cook display 节点" }
+      },
+      "response": {
+        "success": "boolean",
+        "nodeId": "string",
+        "log": "string (可选)"
+      },
+      "example": {
+        "params": { "graphPath": "/Game/Tests/TestGraph" }
+      }
+    },
+    
+    "vexkit_spawn_actor": {
+      "description": "在关卡中生成 VexKitActor",
+      "params": {
+        "assetPath": { "type": "string", "required": true, "description": "VexKitAsset 路径" },
+        "location": { "type": "string", "required": false, "default": "0,0,0", "description": "位置 'x,y,z' (cm)" },
+        "rotation": { "type": "string", "required": false, "default": "0,0,0", "description": "旋转 'pitch,yaw,roll' (度)" },
+        "scale": { "type": "string", "required": false, "default": "1,1,1", "description": "缩放 'x,y,z'" }
+      },
+      "response": {
+        "status": "spawned | error",
+        "assetPath": "string",
+        "actorName": "string",
+        "location": "string"
+      },
+      "example": {
+        "params": { "assetPath": "/Game/Tests/TestGraph", "location": "0,0,100" }
+      }
+    },
+    
+    "vexkit_spreadsheet": {
+      "description": "查看节点输出几何体的属性表格",
+      "params": {
+        "graphPath": { "type": "string", "required": true, "description": "图资产路径" },
+        "nodeId": { "type": "string", "required": false, "description": "节点 ID，不指定则用 display 节点" },
+        "attribOwner": { "type": "string", "required": false, "default": "point", "enum": ["point", "vertex", "prim", "detail"], "description": "属性所有者" },
+        "attribs": { "type": "array", "required": false, "description": "要包含的属性名列表，空则全部" },
+        "offset": { "type": "integer", "required": false, "default": 0, "description": "起始偏移" },
+        "limit": { "type": "integer", "required": false, "default": 100, "description": "最大返回行数" }
+      },
+      "response": {
+        "totalCount": "number",
+        "attribOwner": "string",
+        "columns": [{ "name": "string", "type": "string" }],
+        "rows": [{ "index": "number", "values": "object" }],
+        "returnedCount": "number"
+      },
+      "example": {
+        "params": { "graphPath": "/Game/Tests/TestGraph", "attribOwner": "point", "limit": 10 }
+      }
+    },
+    
+    "vexkit_inspect_geo": {
+      "description": "检查几何体信息",
+      "params": {
+        "graphPath": { "type": "string", "required": true, "description": "图资产路径" },
+        "nodeId": { "type": "string", "required": false, "description": "节点 ID" }
+      },
+      "response": {
+        "numPoints": "number",
+        "numVertices": "number",
+        "numPrimitives": "number",
+        "attributes": { "point": ["string"], "vertex": ["string"], "prim": ["string"], "detail": ["string"] },
+        "bounds": { "min": [0,0,0], "max": [0,0,0] }
+      }
+    },
+    
+    "vexkit_get_logs": {
+      "description": "获取节点日志",
+      "params": {
+        "graphPath": { "type": "string", "required": true },
+        "nodeId": { "type": "string", "required": false }
+      },
+      "response": {
+        "nodeId": "string",
+        "log": "string"
+      }
+    },
+    
+    "vexkit_dump_geo": {
+      "description": "导出完整几何体数据供 AI 分析，包含拓扑、点、面及所有属性",
+      "params": {
+        "graphPath": { "type": "string", "required": true, "description": "图资产路径" },
+        "nodeId": { "type": "string", "required": false, "description": "节点 ID，不指定则用 display 节点" },
+        "bIncludePoints": { "type": "boolean", "required": false, "default": true, "description": "是否包含点数据" },
+        "bIncludePrims": { "type": "boolean", "required": false, "default": true, "description": "是否包含面数据（含拓扑）" },
+        "bIncludeVertices": { "type": "boolean", "required": false, "default": false, "description": "是否包含顶点数据" },
+        "bIncludeDetail": { "type": "boolean", "required": false, "default": true, "description": "是否包含 detail 属性" },
+        "maxPoints": { "type": "integer", "required": false, "default": 1000, "description": "最大点数" },
+        "maxPrims": { "type": "integer", "required": false, "default": 500, "description": "最大面数" }
+      },
+      "response": {
+        "nodeId": "string",
+        "nodeType": "string",
+        "pointCount": "number",
+        "primCount": "number",
+        "vertexCount": "number",
+        "bbox": { "min": [0,0,0], "max": [0,0,0] },
+        "attributes": { "point": [], "vertex": [], "prim": [], "detail": [] },
+        "points": [{ "P": [0,0,0], "...attribs": "any" }],
+        "prims": [{ "type": "string", "vertices": [], "points": [], "...attribs": "any" }],
+        "vertices": [{ "point": "number", "...attribs": "any" }],
+        "detail": { "...attribs": "any" }
+      },
+      "example": {
+        "params": { "graphPath": "/Game/Tests/TestGraph", "maxPoints": 100, "maxPrims": 50 }
+      }
+    },
+    
+    "vexkit_list_implemented_nodes": {
+      "description": "列出已实现的节点（有 Cook 函数）",
+      "params": {},
+      "response": {
+        "nodes": [{ "name": "string", "class": "string", "category": "string" }],
+        "count": "number"
+      }
+    },
+    
+    "vexkit_node_doc": {
+      "description": "获取 Houdini 节点文档 URL",
+      "params": {
+        "nodeName": { "type": "string", "required": true, "description": "节点名称" }
+      },
+      "response": {
+        "url": "string",
+        "nodeName": "string"
+      },
+      "example": {
+        "params": { "nodeName": "clip" },
+        "response": { "url": "https://www.sidefx.com/docs/houdini/nodes/sop/clip.html", "nodeName": "clip" }
+      }
+    },
+    
+    "vexkit_live_coding_compile": {
+      "description": "触发 LiveCoding 编译",
+      "params": {},
+      "response": {
+        "status": "triggered | not_available",
+        "message": "string"
+      }
+    },
+    
+    "vexkit_read_livecoding_log": {
+      "description": "读取 LiveCoding 编译日志",
+      "params": {},
+      "response": {
+        "log": "string",
+        "lineCount": "number"
+      }
+    },
+    
+    "vexkit_read_output_log": {
+      "description": "读取 UE 输出日志",
+      "params": {
+        "lines": { "type": "integer", "required": false, "default": 100, "description": "读取行数" },
+        "filter": { "type": "string", "required": false, "description": "过滤关键词" }
+      },
+      "response": {
+        "log": "string",
+        "lineCount": "number"
+      }
+    },
+    
+    "vexkit_list_assets": {
+      "description": "列出所有 VexKitAsset",
+      "params": {
+        "path": { "type": "string", "required": false, "description": "搜索路径，默认 /Game" }
+      },
+      "response": {
+        "assets": ["string"],
+        "count": "number"
+      }
+    },
+    
+    "vexkit_create_asset": {
+      "description": "创建新的 VexKitAsset",
+      "params": {
+        "assetPath": { "type": "string", "required": true, "description": "资产路径，如 /Game/NewAsset" }
+      },
+      "response": {
+        "status": "created | error",
+        "assetPath": "string"
+      }
+    },
+
+    "vexkit_save_asset": {
+      "description": "保存 VexKitAsset 到磁盘",
+      "params": {
+        "assetPath": { "type": "string", "required": true, "description": "资产路径" }
+      },
+      "response": {
+        "status": "saved | error",
+        "assetPath": "string",
+        "bSaved": "boolean"
+      }
+    },
+    
+    "vexkit_delete_asset": {
+      "description": "删除 VexKitAsset",
+      "params": {
+        "assetPath": { "type": "string", "required": true }
+      },
+      "response": {
+        "status": "deleted | error"
+      }
+    },
+    
+    "vexkit_get_crash_stack": {
+      "description": "获取最近的崩溃堆栈",
+      "params": {},
+      "response": {
+        "hasCrash": "boolean",
+        "crashTime": "string",
+        "stack": "string",
+        "errorMessage": "string"
+      }
+    },
+    
+    "vexkit_analyze_minidump": {
+      "description": "分析崩溃 minidump",
+      "params": {
+        "dumpPath": { "type": "string", "required": false, "description": "minidump 路径，不指定则用最新的" }
+      },
+      "response": {
+        "analysis": "string",
+        "stack": "string"
+      }
+    },
+    
+    "vexkit_reload_tools": {
+      "description": "重新初始化所有 MCP 工具",
+      "params": {},
+      "response": {
+        "status": "reloaded",
+        "toolCount": "number"
+      }
+    },
+
+    "vexkit_refresh_nodes": {
+      "description": "刷新节点模板列表（LiveCoding 后使用，重新扫描所有 UVexKitNodeBase 派生类）",
+      "params": {},
+      "response": {
+        "nodeCount": "number",
+        "newNodes": "number",
+        "newNodeNames": ["string"]
+      },
+      "example": {
+        "params": {},
+        "response": { "nodeCount": 150, "newNodes": 1, "newNodeNames": ["Smooth"] }
+      }
+    },
+
+    "vexkit_refresh_asset": {
+      "description": "刷新已打开的 VexKitAsset 编辑器，使 MCP 操作的结果可见",
+      "params": {
+        "assetPath": { "type": "string", "required": true, "description": "资产路径" },
+        "bCook": { "type": "boolean", "required": false, "default": true, "description": "是否重新 Cook display 节点" }
+      },
+      "response": {
+        "assetPath": "string",
+        "bEditorOpen": "boolean",
+        "bCooked": "boolean"
+      },
+      "example": {
+        "params": { "assetPath": "/Game/Tests/TestGraph" },
+        "response": { "assetPath": "/Game/Tests/TestGraph", "bEditorOpen": true, "bCooked": true }
+      }
+    }
+  }
+}

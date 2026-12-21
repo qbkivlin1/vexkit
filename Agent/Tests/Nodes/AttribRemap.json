@@ -1,0 +1,10 @@
+{
+  "name": "AttribRemap",
+  "category": "Attribute",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeAttribRemap.h",
+  "profile": "geo"
+}

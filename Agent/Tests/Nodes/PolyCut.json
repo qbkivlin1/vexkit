@@ -1,0 +1,10 @@
+{
+  "name": "PolyCut",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodePolyCut.h",
+  "profile": "geo"
+}

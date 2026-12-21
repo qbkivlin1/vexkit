@@ -1,0 +1,10 @@
+{
+  "name": "Enumerate",
+  "category": "Attribute",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeEnumerate.h",
+  "profile": "geo"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Spline Project",
+  "category": "Spline",
+  "inputCount": 2,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeSplineProject.h",
+  "profile": "curve"
+}

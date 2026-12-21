@@ -1,0 +1,10 @@
+{
+  "name": "Boolean",
+  "category": "Polygon",
+  "inputCount": 2,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeBoolean.h",
+  "profile": "geo"
+}

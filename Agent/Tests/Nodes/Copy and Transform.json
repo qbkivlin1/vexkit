@@ -1,0 +1,10 @@
+{
+  "name": "Copy and Transform",
+  "category": "Copy",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeCopyAndTransform.h",
+  "profile": "geo"
+}

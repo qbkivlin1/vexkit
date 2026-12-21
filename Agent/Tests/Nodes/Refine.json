@@ -1,0 +1,10 @@
+{
+  "name": "Refine",
+  "category": "Spline",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeRefine.h",
+  "profile": "curve"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "AttribReorient",
+  "category": "Attribute",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeAttribReorient.h",
+  "profile": "geo"
+}

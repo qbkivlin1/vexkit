@@ -1,0 +1,10 @@
+{
+  "name": "EdgeFlip",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeEdgeFlip.h",
+  "profile": "geo"
+}

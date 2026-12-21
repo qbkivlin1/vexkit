@@ -1,0 +1,10 @@
+{
+  "name": "Extrude Volume",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 2,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeExtrudeVolume.h",
+  "profile": "volume"
+}

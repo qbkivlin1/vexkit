@@ -1,0 +1,10 @@
+{
+  "name": "VolumeWrangle",
+  "category": "Volume",
+  "inputCount": 4,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeVolumeWrangle.h",
+  "profile": "volume"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Cluster",
+  "category": "Attribute",
+  "inputCount": 2,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeAttribCluster.h",
+  "profile": "geo"
+}

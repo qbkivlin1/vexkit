@@ -1,0 +1,10 @@
+{
+  "name": "Switch",
+  "category": "Utility",
+  "inputCount": 4,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeSwitch.h",
+  "profile": "geo"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Center",
+  "category": "Transform",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeCenter.h",
+  "profile": "geo"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Delete",
+  "category": "Utility",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeDelete.h",
+  "profile": "geo"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Scatter",
+  "category": "Particle",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeScatter.h",
+  "profile": "geo"
+}

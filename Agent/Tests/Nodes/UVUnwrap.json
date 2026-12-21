@@ -1,0 +1,10 @@
+{
+  "name": "UVUnwrap",
+  "category": "UV",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeUVUnwrap.h",
+  "profile": "geo"
+}

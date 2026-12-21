@@ -1,0 +1,10 @@
+{
+  "name": "Null",
+  "category": "Utility",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeNull.h",
+  "profile": "geo"
+}

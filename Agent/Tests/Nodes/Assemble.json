@@ -1,0 +1,10 @@
+{
+  "name": "Assemble",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeAssemble.h",
+  "profile": "geo"
+}

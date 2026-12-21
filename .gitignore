@@ -1,0 +1,10 @@
+# Unreal Engine build artifacts
+Binaries/
+Intermediate/
+
+# VexKit agent outputs
+/Agent/Tools/mcp_outputs/
+/Agent/Tools/temp/
+/Agent/Tools/debug_output/
+/Agent/Tools/scripts/__pycache__/
+*.pyc

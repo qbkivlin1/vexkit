@@ -1,0 +1,10 @@
+{
+  "name": "Skin",
+  "category": "Spline",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeSkin.h",
+  "profile": "curve"
+}

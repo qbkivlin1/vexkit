@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vexkit": {
+      "command": "python",
+      "args": [
+        "<PROJECT_ROOT>/Plugins/VexKit/Source/VexKitMCP/Bridge/vexkit_mcp_bridge.py",
+        "--host", "127.0.0.1",
+        "--port", "8765"
+      ]
+    }
+  }
+}

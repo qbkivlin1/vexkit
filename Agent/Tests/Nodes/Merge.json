@@ -1,0 +1,10 @@
+{
+  "name": "Merge",
+  "category": "Utility",
+  "inputCount": 2,
+  "outputCount": 1,
+  "inputVariadic": true,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeMerge.h",
+  "profile": "geo"
+}

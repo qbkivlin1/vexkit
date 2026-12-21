@@ -1,0 +1,10 @@
+{
+  "name": "Group Copy",
+  "category": "Group",
+  "inputCount": 2,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeGroupCopy.h",
+  "profile": "geo"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "CircleFromEdges",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeCircleFromEdges.h",
+  "profile": "geo"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "UVTransform",
+  "category": "UV",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeUVTransform.h",
+  "profile": "geo"
+}

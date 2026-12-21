@@ -1,0 +1,10 @@
+{
+  "name": "Group Promote",
+  "category": "Group",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeGroupPromote.h",
+  "profile": "geo"
+}

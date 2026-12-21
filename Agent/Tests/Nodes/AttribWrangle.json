@@ -1,0 +1,10 @@
+{
+  "name": "AttribWrangle",
+  "category": "Attribute",
+  "inputCount": 4,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeAttribWrangle.h",
+  "profile": "geo"
+}

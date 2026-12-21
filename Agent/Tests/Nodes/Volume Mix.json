@@ -1,0 +1,10 @@
+{
+  "name": "Volume Mix",
+  "category": "Volume",
+  "inputCount": 2,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeVolumeMix.h",
+  "profile": "volume"
+}

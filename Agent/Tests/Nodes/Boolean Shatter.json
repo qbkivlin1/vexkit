@@ -1,0 +1,10 @@
+{
+  "name": "Boolean Shatter",
+  "category": "",
+  "inputCount": 0,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeBooleanShatter.h",
+  "profile": "geo"
+}

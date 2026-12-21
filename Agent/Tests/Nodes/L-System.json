@@ -1,0 +1,10 @@
+{
+  "name": "L-System",
+  "category": "Create",
+  "inputCount": 0,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeLSystem.h",
+  "profile": "geo"
+}

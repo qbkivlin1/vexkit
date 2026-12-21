@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+  
+  <!-- Copyright VexKit. All Rights Reserved. -->
+
+  <!-- FVexKit_Variable 可视化 -->
+  <Type Name="FVexKit_Variable">
+    <Intrinsic Name="IsInt" Expression="TypeTerm.Type==EVexKit_VarType::INT &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsIntArray" Expression="TypeTerm.Type==EVexKit_VarType::INT &amp;&amp; TypeTerm.bArray==true"/>
+    <Intrinsic Name="IsFloat" Expression="TypeTerm.Type==EVexKit_VarType::FLOAT &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsFloatArray" Expression="TypeTerm.Type==EVexKit_VarType::FLOAT &amp;&amp; TypeTerm.bArray==true"/>
+    <Intrinsic Name="IsString" Expression="TypeTerm.Type==EVexKit_VarType::STRING &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsStringArray" Expression="TypeTerm.Type==EVexKit_VarType::STRING &amp;&amp; TypeTerm.bArray==true"/>
+    <Intrinsic Name="IsVec2" Expression="TypeTerm.Type==EVexKit_VarType::VEC2 &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsVec2Array" Expression="TypeTerm.Type==EVexKit_VarType::VEC2 &amp;&amp; TypeTerm.bArray==true"/>
+    <Intrinsic Name="IsVec3" Expression="TypeTerm.Type==EVexKit_VarType::VEC3 &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsVec3Array" Expression="TypeTerm.Type==EVexKit_VarType::VEC3 &amp;&amp; TypeTerm.bArray==true"/>
+    <Intrinsic Name="IsVec4" Expression="TypeTerm.Type==EVexKit_VarType::VEC4 &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsVec4Array" Expression="TypeTerm.Type==EVexKit_VarType::VEC4 &amp;&amp; TypeTerm.bArray==true"/>
+    <Intrinsic Name="IsMat2" Expression="TypeTerm.Type==EVexKit_VarType::MAT2 &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsMat3" Expression="TypeTerm.Type==EVexKit_VarType::MAT3 &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsMat4" Expression="TypeTerm.Type==EVexKit_VarType::MAT4 &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsDict" Expression="TypeTerm.Type==EVexKit_VarType::DICT &amp;&amp; TypeTerm.bArray==false"/>
+    <Intrinsic Name="IsVoid" Expression="TypeTerm.Type==EVexKit_VarType::VOID"/>
+    <Intrinsic Name="GetMem" Expression="bRef ? (uint8*)StructView.StructMemory : InstancedStruct.StructMemory"/>
+    <!-- DisplayString 显示类型和值 -->
+    <DisplayString Condition="IsInt()">{TypeTerm.Identifier,sb} = {*(int64*)GetMem()}</DisplayString>
+    <DisplayString Condition="IsFloat()">{TypeTerm.Identifier,sb} = {*(double*)GetMem()}</DisplayString>
+    <DisplayString Condition="IsString()">{TypeTerm.Identifier,sb} = {*(FString*)GetMem()}</DisplayString>
+    <DisplayString Condition="IsVec2()">{TypeTerm.Identifier,sb} = {*(FVector2D*)GetMem()}</DisplayString>
+    <DisplayString Condition="IsVec3()">{TypeTerm.Identifier,sb} = {*(FVector*)GetMem()}</DisplayString>
+    <DisplayString Condition="IsVec4()">{TypeTerm.Identifier,sb} = {*(FVector4*)GetMem()}</DisplayString>
+    <DisplayString Condition="IsIntArray()">{TypeTerm.Identifier,sb} int[{((TArray&lt;int64&gt;*)GetMem())->ArrayNum}]</DisplayString>
+    <DisplayString Condition="IsFloatArray()">{TypeTerm.Identifier,sb} float[{((TArray&lt;double&gt;*)GetMem())->ArrayNum}]</DisplayString>
+    <DisplayString Condition="IsStringArray()">{TypeTerm.Identifier,sb} string[{((TArray&lt;FString&gt;*)GetMem())->ArrayNum}]</DisplayString>
+    <DisplayString Condition="IsVec2Array()">{TypeTerm.Identifier,sb} vec2[{((TArray&lt;FVector2D&gt;*)GetMem())->ArrayNum}]</DisplayString>
+    <DisplayString Condition="IsVec3Array()">{TypeTerm.Identifier,sb} vec3[{((TArray&lt;FVector&gt;*)GetMem())->ArrayNum}]</DisplayString>
+    <DisplayString Condition="IsVec4Array()">{TypeTerm.Identifier,sb} vec4[{((TArray&lt;FVector4&gt;*)GetMem())->ArrayNum}]</DisplayString>
+    <DisplayString Condition="IsMat2()">{TypeTerm.Identifier,sb} mat2</DisplayString>
+    <DisplayString Condition="IsMat3()">{TypeTerm.Identifier,sb} mat3</DisplayString>
+    <DisplayString Condition="IsMat4()">{TypeTerm.Identifier,sb} mat4</DisplayString>
+    <DisplayString Condition="IsDict()">{TypeTerm.Identifier,sb} dict</DisplayString>
+    <DisplayString Condition="IsVoid()">void</DisplayString>
+    <DisplayString>{TypeTerm.Identifier,sb} ({TypeTerm.Type})</DisplayString>
+    <Expand>
+      <Item Name="[type]">TypeTerm</Item>
+      <Item Name="[ref]">bRef</Item>
+      <Item Name="[value]" Condition="IsInt()">*(int64*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsFloat()">*(double*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsString()">*(FString*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsVec2()">*(FVector2D*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsVec3()">*(FVector*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsVec4()">*(FVector4*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsMat2()">*(FVexKit_Mat2*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsMat3()">*(FVexKit_Mat3*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsMat4()">*(FVexKit_Mat4*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsDict()">*(FVexKit_Dict*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsIntArray()">*(TArray&lt;int64&gt;*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsFloatArray()">*(TArray&lt;double&gt;*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsStringArray()">*(TArray&lt;FString&gt;*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsVec2Array()">*(TArray&lt;FVector2D&gt;*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsVec3Array()">*(TArray&lt;FVector&gt;*)GetMem()</Item>
+      <Item Name="[value]" Condition="IsVec4Array()">*(TArray&lt;FVector4&gt;*)GetMem()</Item>
+      <Item Name="[raw]">InstancedStruct</Item>
+      <Item Name="[view]">StructView</Item>
+    </Expand>
+  </Type>
+  
+  <Type Name="FVexKit_Attribute">
+    <Intrinsic Name="IsInt" Expression="TypeTermBase.Type==EVexKit_VarType::INT &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsIntArray" Expression="TypeTermBase.Type==EVexKit_VarType::INT &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsFloat" Expression="TypeTermBase.Type==EVexKit_VarType::FLOAT &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsFloatArray" Expression="TypeTermBase.Type==EVexKit_VarType::FLOAT &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsString" Expression="TypeTermBase.Type==EVexKit_VarType::STRING &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsStringArray" Expression="TypeTermBase.Type==EVexKit_VarType::STRING &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsVec2" Expression="TypeTermBase.Type==EVexKit_VarType::VEC2 &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsVec2Array" Expression="TypeTermBase.Type==EVexKit_VarType::VEC2 &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsVec3" Expression="TypeTermBase.Type==EVexKit_VarType::VEC3 &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsVec3Array" Expression="TypeTermBase.Type==EVexKit_VarType::VEC3 &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsVec4" Expression="TypeTermBase.Type==EVexKit_VarType::VEC4 &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsVec4Array" Expression="TypeTermBase.Type==EVexKit_VarType::VEC4 &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsMat2" Expression="TypeTermBase.Type==EVexKit_VarType::MAT2 &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsMat2Array" Expression="TypeTermBase.Type==EVexKit_VarType::MAT2 &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsMat3" Expression="TypeTermBase.Type==EVexKit_VarType::MAT3 &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsMat3Array" Expression="TypeTermBase.Type==EVexKit_VarType::MAT3 &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsMat4" Expression="TypeTermBase.Type==EVexKit_VarType::MAT4 &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsMat4Array" Expression="TypeTermBase.Type==EVexKit_VarType::MAT4 &amp;&amp; TypeTermBase.bArray==true"/>
+    <Intrinsic Name="IsDict" Expression="TypeTermBase.Type==EVexKit_VarType::DICT &amp;&amp; TypeTermBase.bArray==false"/>
+    <Intrinsic Name="IsDictArray" Expression="TypeTermBase.Type==EVexKit_VarType::DICT &amp;&amp; TypeTermBase.bArray==true"/>
+    <DisplayString Condition="IsInt()">vexkit::attribute(int)</DisplayString>
+    <DisplayString Condition="IsIntArray()">vexkit::attribute(int[])</DisplayString>
+    <DisplayString Condition="IsFloat()">vexkit::attribute(float)</DisplayString>
+    <DisplayString Condition="IsFloatArray()">vexkit::attribute(float[])</DisplayString>
+    <DisplayString Condition="IsString()">vexkit::attribute(string)</DisplayString>
+    <DisplayString Condition="IsStringArray()">vexkit::attribute(string[])</DisplayString>
+    <DisplayString Condition="IsVec2()">vexkit::attribute(vec2)</DisplayString>
+    <DisplayString Condition="IsVec2Array()">vexkit::attribute(vec2[])</DisplayString>
+    <DisplayString Condition="IsVec3()">vexkit::attribute(vec3)</DisplayString>
+    <DisplayString Condition="IsVec3Array()">vexkit::attribute(vec3[])</DisplayString>
+    <DisplayString Condition="IsVec4()">vexkit::attribute(vec4)</DisplayString>
+    <DisplayString Condition="IsVec4Array()">vexkit::attribute(vec4[])</DisplayString>
+    <DisplayString Condition="IsMat2()">vexkit::attribute(mat2)</DisplayString>
+    <DisplayString Condition="IsMat2Array()">vexkit::attribute(mat2[])</DisplayString>
+    <DisplayString Condition="IsMat3()">vexkit::attribute(mat3)</DisplayString>
+    <DisplayString Condition="IsMat3Array()">vexkit::attribute(mat3[])</DisplayString>
+    <DisplayString Condition="IsMat4()">vexkit::attribute(mat4)</DisplayString>
+    <DisplayString Condition="IsMat4Array()">vexkit::attribute(mat4[])</DisplayString>
+    <DisplayString Condition="IsDict()">vexkit::attribute(dict)</DisplayString>
+    <DisplayString Condition="IsDictArray()">vexkit::attribute(dict[])</DisplayString>
+    <Expand>
+        <Item Name="TypeTermBase">TypeTermBase</Item>
+        <Item Name="PageArray">PageArray</Item>
+        <Item Name="DirtyArray">DirtyArray</Item>
+        <Item Name="PageLockArray">PageLockArray</Item>
+        <Item Name="TypeTermBaseContext">TypeTermBaseContext</Item>
+        <IndexListItems>
+            <Size>PageArray.ArrayNum</Size>
+            <ValueNode Condition="IsInt()">((FVexKit_IntPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsIntArray()">((FVexKit_IntArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsFloat()">((FVexKit_FloatPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsFloatArray()">((FVexKit_FloatArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsString()">((FVexKit_StringPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsStringArray()">((FVexKit_StringArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsVec2()">((FVexKit_Vec2Page*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsVec2Array()">((FVexKit_Vec2ArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsVec3()">((FVexKit_Vec3Page*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsVec3Array()">((FVexKit_Vec3ArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsVec4()">((FVexKit_Vec4Page*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsVec4Array()">((FVexKit_Vec4ArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsMat2()">((FVexKit_Mat2Page*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsMat2Array()">((FVexKit_Mat2ArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsMat3()">((FVexKit_Mat3Page*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsMat3Array()">((FVexKit_Mat3ArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsMat4()">((FVexKit_Mat4Page*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsMat4Array()">((FVexKit_Mat4ArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsDict()">((FVexKit_DictPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+            <ValueNode Condition="IsDictArray()">((FVexKit_DictArrayPage*)(((FSharedStruct*)(PageArray.AllocatorInstance.Data)+$i)->StructMemoryPtr.Object->StructMemory))</ValueNode>
+        </IndexListItems>
+    </Expand>
+  </Type>
+</AutoVisualizer>

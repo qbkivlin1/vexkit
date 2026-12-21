@@ -1,0 +1,10 @@
+{
+  "name": "AttribRandomize",
+  "category": "Attribute",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeAttribRandomize.h",
+  "profile": "geo"
+}

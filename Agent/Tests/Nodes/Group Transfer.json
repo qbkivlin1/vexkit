@@ -1,0 +1,10 @@
+{
+  "name": "Group Transfer",
+  "category": "Group",
+  "inputCount": 2,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeGroupTransfer.h",
+  "profile": "geo"
+}

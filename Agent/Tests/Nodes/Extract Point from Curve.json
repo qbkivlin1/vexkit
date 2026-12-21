@@ -1,0 +1,10 @@
+{
+  "name": "Extract Point from Curve",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeExtractPointFromCurve.h",
+  "profile": "curve"
+}

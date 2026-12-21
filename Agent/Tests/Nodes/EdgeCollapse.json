@@ -1,0 +1,10 @@
+{
+  "name": "EdgeCollapse",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeEdgeCollapse.h",
+  "profile": "geo"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Spline Curve Clay",
+  "category": "Spline",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeSplineCurveClay.h",
+  "profile": "curve"
+}

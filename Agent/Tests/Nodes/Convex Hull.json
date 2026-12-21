@@ -1,0 +1,10 @@
+{
+  "name": "Convex Hull",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeConvexHull.h",
+  "profile": "geo"
+}

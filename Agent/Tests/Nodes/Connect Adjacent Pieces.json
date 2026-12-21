@@ -1,0 +1,10 @@
+{
+  "name": "Connect Adjacent Pieces",
+  "category": "Polygon",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeConnectAdjacentPieces.h",
+  "profile": "geo"
+}

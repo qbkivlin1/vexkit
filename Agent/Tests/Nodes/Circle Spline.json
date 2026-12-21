@@ -1,0 +1,10 @@
+{
+  "name": "Circle Spline",
+  "category": "Curve",
+  "inputCount": 1,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeCircleSpline.h",
+  "profile": "curve"
+}

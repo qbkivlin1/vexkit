@@ -1,0 +1,10 @@
+{
+  "name": "UV Flatten",
+  "category": "",
+  "inputCount": 0,
+  "outputCount": 1,
+  "inputVariadic": false,
+  "outputVariadic": false,
+  "sourceHeader": "Source/VexKit/Public/VexKitNode/VexKitNodeUVFlatten.h",
+  "profile": "geo"
+}
